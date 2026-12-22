@@ -1,0 +1,126 @@
+export type ScreenState = 'title' | 'playing' | 'gameover';
+
+export type LightningPhase = 'none' | 'intro' | 'active' | 'won' | 'lost';
+
+export interface LightningQuestion {
+  id: string;
+  prompt: string;
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+}
+
+export type QuestionCategory =
+  | 'TECH & GADGETS'
+  | 'POP CULTURE'
+  | 'TOYS & FADS'
+  | 'MUSIC & MTV'
+  | 'MOVIES & TV'
+  | 'GAMES & ARCADE'
+  | 'SCIENCE & WORLD'
+  | '80s MOVIES'
+  | '80s ACTORS'
+  | '80s BANDS'
+  | '80s SPORTS'
+  | 'AUDIO CHALLENGE';
+
+export type AudioClipId =
+  | 'synthpop_new_wave'
+  | 'arcade_8bit_chiptune'
+  | 'miami_synth_cop'
+  | 'hair_metal_arena'
+  | 'sitcom_synth_funk'
+  | 'saturday_80s_cartoon'
+  | 'electro_breakdance'
+  | 'home_computer_load'
+  | 'scifi_analog_mystery'
+  | 'power_ballad_prom';
+
+export interface TriviaQuestion {
+  id: string;
+  category: QuestionCategory;
+  prompt: string;
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+  fact: string;
+  audioClip?: AudioClipId;
+  timeLimitSec: number;
+}
+
+export type HostMood = 'cool' | 'happy' | 'shocked';
+
+export type HostAnimState = 'idle' | 'celebrate' | 'wince';
+
+export interface RunStats {
+  score: number;
+  highScore: number;
+  streak: number;
+  bestStreak: number;
+  multiplier: number;
+  streakBank: number;
+  correctCount: number;
+  wrongCount: number;
+  questionIndex: number;
+  totalQuestions: number;
+  timeLeft: number;
+  timeLimit: number;
+  isAudioRound: boolean;
+}
+
+export interface ArcadeScoreEntry {
+  initials: string;
+  score: number;
+  doubled?: boolean;
+}
+
+export interface PersistedRecords {
+  schemaVersion: number;
+  highScore: number;
+  bestStreak: number;
+  gamesPlayed: number;
+  leaderboard: ArcadeScoreEntry[];
+}
+
+export interface GamePublicState {
+  screen: ScreenState;
+  score: number;
+  highScore: number;
+  lives: number;
+  streak: number;
+  bestStreak: number;
+  multiplier: number;
+  streakBank: number;
+  questionIndex: number;
+  totalQuestions: number;
+  timeLeft: number;
+  isAudioRound: boolean;
+  isLightningRound: boolean;
+  lightningPhase: LightningPhase;
+  lightningCorrect: number;
+  lightningTarget: number;
+  lightningTimeLeft: number;
+  lightningDoubled: boolean;
+  muted: boolean;
+  player: {
+    mood: HostMood;
+    hostAnimState: HostAnimState;
+    hostFrame: number;
+    correctCount: number;
+    wrongCount: number;
+  };
+}
+
+export interface GameHandle {
+  state: GamePublicState;
+  sim(seconds: number): void;
+  pause(): void;
+  resume(): void;
+  start(): void;
+  answer(optionIndex: number): void;
+  replayAudio(): void;
+}
+
+declare global {
+  interface Window {
+    game?: GameHandle;
+  }
+}
