@@ -1,7 +1,7 @@
 import { AudioChallengeRack, type VisualizerData } from './audioChallengeRack';
 import { createAudio, type AudioManager } from './webKitCompat';
 import type { AudioClipId } from './types';
-import bgmTrackUrl from '../assets/audio/bgm_90s.mp3';
+import bgmTrackUrl from '../assets/audio/bgm_80s.mp3';
 
 export class RetroAudioEngine {
   private audio: AudioManager;

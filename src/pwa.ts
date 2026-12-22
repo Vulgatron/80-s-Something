@@ -33,6 +33,14 @@ function detectIOS(): boolean {
   return isLegacyIOS || isIPadOS;
 }
 
+let earlyDeferredPrompt: BeforeInstallPromptEvent | null = null;
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (e: Event) => {
+    e.preventDefault();
+    earlyDeferredPrompt = e as BeforeInstallPromptEvent;
+  });
+}
+
 export function initPwaInstall(options: PwaInstallOptions): PwaInstallController {
   const { installBtn, iosModal, iosModalCloseBtn, onInteract } = options;
 
@@ -60,7 +68,8 @@ export function initPwaInstall(options: PwaInstallOptions): PwaInstallController
     });
   }
 
-  let deferredPrompt: BeforeInstallPromptEvent | null = null;
+  let deferredPrompt: BeforeInstallPromptEvent | null = earlyDeferredPrompt;
+  earlyDeferredPrompt = null;
   let isInstalled = detectStandalone();
   const isIOS = detectIOS();
   let modalOpen = false;

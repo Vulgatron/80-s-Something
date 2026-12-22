@@ -1257,17 +1257,12 @@ class EightiesSomethingGame {
   }
 }
 
-async function bootstrap(): Promise<void> {
-  try {
-    await document.fonts.ready;
-  } catch {
-    // Proceed even if font readiness rejects.
-  }
+function bootstrap(): void {
   new EightiesSomethingGame();
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => void bootstrap(), { once: true });
+  document.addEventListener('DOMContentLoaded', () => bootstrap(), { once: true });
 } else {
-  void bootstrap();
+  bootstrap();
 }
